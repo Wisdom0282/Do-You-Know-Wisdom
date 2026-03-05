@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisdom Godwin — Product Designer</title>
+<meta name="description" content="Senior Product Designer with 7+ years building fintech, payment infrastructure, and AI SaaS products. Lagos, Nigeria. GRC, ISO 27001, KYC/AML, design systems. Open to senior roles globally.">
+<meta property="og:title" content="Wisdom Godwin — Product Designer">
+<meta property="og:description" content="7 years building financial products that have to work. Lagos, Nigeria. EMEA. Open to remote.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#09090B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ────────────────────────────────── */
+:root {
+  --ink:    #09090B;
+  --ink-1:  #111114;
+  --ink-2:  #18181C;
+  --ink-3:  #222228;
+  --line:   rgba(255,255,255,0.06);
+  --chalk:  #F4F2EE;
+  --chalk-2:#9B9893;
+  --chalk-3:#4A4845;
+  --amber:  #D4A847;
+  --ad:     rgba(212,168,71,0.08);
+  --am:     rgba(212,168,71,0.18);
+  --jade:   #3BBFA4;
+  --coral:  #E0624A;
+  --slate:  #6B8FBF;
+  --nav-h:  64px;
+  --gut:    80px;
+  --ease:   cubic-bezier(0.16,1,0.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--ink);color:var(--chalk);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ─── ACCESSIBILITY ─────────────────────────── */
+.skip{position:absolute;top:-100%;left:16px;z-index:9999;background:var(--amber);color:var(--ink);font-size:13px;font-weight:600;padding:10px 20px;border-radius:4px;transition:top .2s}
+.skip:focus{top:8px}
+:focus-visible{outline:1.5px solid var(--amber);outline-offset:4px;border-radius:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.rv{opacity:1!important;transform:none!important}}
+
+/* ─── GRAIN ─────────────────────────────────── */
+body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.32;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")}
+
+/* ─── CURSOR ────────────────────────────────── */
+@media(pointer:fine){
+  body{cursor:none}
+  #cur{width:8px;height:8px;background:var(--amber);border-radius:50%;position:fixed;z-index:9998;pointer-events:none;transform:translate(-50%,-50%);transition:width .15s var(--ease),height .15s var(--ease)}
+  #ring{width:32px;height:32px;border:1px solid rgba(212,168,71,.38);border-radius:50%;position:fixed;z-index:9997;pointer-events:none;transform:translate(-50%,-50%);transition:width .1s,height .1s,border-color .2s}
+  body.ch #cur{width:14px;height:14px}
+  body.ch #ring{width:44px;height:44px;border-color:rgba(212,168,71,.6)}
+}
+
+/* ─── NAV ───────────────────────────────────── */
+.nav{position:fixed;top:0;inset-inline:0;z-index:500;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);background:rgba(9,9,11,.85);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--line);transition:background .3s}
+.nav.scrolled{background:rgba(9,9,11,.97)}
+.nav-logo{font-family:'Fraunces',serif;font-size:19px;font-weight:300;letter-spacing:-.02em;color:var(--chalk)}
+.nav-logo em{font-style:italic;color:var(--amber)}
+.nav-links{display:flex;align-items:center;gap:40px}
+.nav-links a{font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--chalk-2);padding:6px 0;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--chalk)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--amber);padding:10px 24px;border-radius:2px;min-height:40px;transition:background .2s,transform .2s}
+.nav-cta:hover{background:#E0B85C;transform:translateY(-1px)}
+.nav-btn{display:none;background:none;border:none;color:var(--chalk);padding:8px;min-width:44px;min-height:44px;align-items:center;justify-content:center;border-radius:4px;transition:background .2s}
+.nav-btn:hover{background:rgba(255,255,255,.05)}
+.ic-close{display:none}
+.nav.open .ic-menu{display:none}
+.nav.open .ic-close{display:block}
+.drawer{display:none;position:fixed;top:var(--nav-h);inset-inline:0;z-index:499;background:rgba(9,9,11,.98);backdrop-filter:blur(24px);border-bottom:1px solid var(--line);padding:20px 20px 28px;flex-direction:column;gap:2px;transform:translateY(-8px);opacity:0;transition:transform .25s var(--ease),opacity .25s;pointer-events:none}
+.drawer.open{transform:translateY(0);opacity:1;pointer-events:all}
+.drawer a{display:flex;align-items:center;padding:14px 16px;border-radius:4px;font-size:15px;font-weight:400;color:var(--chalk-2);transition:all .15s;min-height:48px}
+.drawer a:hover{color:var(--chalk);background:rgba(255,255,255,.04)}
+.drawer .d-cta{margin-top:12px;background:var(--amber);color:var(--ink)!important;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;justify-content:center;border-radius:4px}
+.drawer .d-cta:hover{background:#E0B85C!important}
+
+/* ─── HERO ──────────────────────────────────── */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;padding-top:var(--nav-h);position:relative;overflow:hidden}
+.h-noise{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 65% 55% at 78% 12%,rgba(212,168,71,.055) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 15% 88%,rgba(59,191,164,.038) 0%,transparent 55%)}
+.h-grid{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(212,168,71,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,71,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 0%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 0%,transparent 100%)}
+.hero-l{padding:96px var(--gut) 80px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero-r{background:var(--ink-1);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:60px 64px;position:relative;z-index:2;overflow:hidden}
+.hero-r::before{content:'';position:absolute;top:-30%;right:-15%;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,71,.06) 0%,transparent 65%);pointer-events:none}
+
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:40px;opacity:0;animation:fu .6s .1s var(--ease) forwards}
+.avail::before{content:'';width:24px;height:1px;background:var(--amber)}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 0 rgba(59,191,164,.5);animation:pls 2.2s ease infinite}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(59,191,164,.5)}70%{box-shadow:0 0 0 8px rgba(59,191,164,0)}100%{box-shadow:0 0 0 0 rgba(59,191,164,0)}}
+
+.h-name{font-family:'Fraunces',serif;font-size:clamp(56px,8vw,108px);font-weight:300;line-height:.9;letter-spacing:-.035em;margin-bottom:8px;opacity:0;animation:fu .8s .2s var(--ease) forwards}
+.h-name em{font-style:italic;color:var(--amber)}
+.h-kicker{font-size:clamp(13px,1.4vw,16px);font-weight:300;color:var(--chalk-2);margin-bottom:32px;opacity:0;animation:fu .8s .3s var(--ease) forwards}
+.h-kicker strong{color:var(--chalk);font-weight:500}
+.h-desc{font-size:15px;font-weight:300;color:var(--chalk-2);max-width:420px;line-height:1.9;margin-bottom:52px;opacity:0;animation:fu .8s .4s var(--ease) forwards}
+.h-acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;opacity:0;animation:fu .8s .5s var(--ease) forwards}
+
+.btn-p{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:var(--ink);padding:14px 30px;border-radius:2px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;min-height:48px;transition:background .2s,transform .25s var(--ease),box-shadow .25s}
+.btn-p:hover{background:#E0B85C;transform:translateY(-2px);box-shadow:0 14px 36px rgba(212,168,71,.22)}
+.btn-g{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:400;color:var(--chalk-2);min-height:44px;padding:10px 0;transition:color .2s}
+.btn-g svg{transition:transform .25s var(--ease)}
+.btn-g:hover{color:var(--chalk)}
+.btn-g:hover svg{transform:translateX(4px)}
+
+.hr-lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--chalk-3);margin-bottom:24px;opacity:0;animation:fu .7s .35s var(--ease) forwards}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;opacity:0;animation:fu .8s .45s var(--ease) forwards}
+.sc{background:var(--ink-1);padding:28px 22px;transition:background .2s}
+.sc:hover{background:var(--ink-2)}
+.sn{font-family:'Fraunces',serif;font-size:clamp(28px,3.2vw,42px);font-weight:300;line-height:1;color:var(--chalk);margin-bottom:8px}
+.sn .a{color:var(--amber);font-style:italic}
+.sn .j{color:var(--jade);font-style:italic}
+.sl{font-size:10.5px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:var(--chalk-3);line-height:1.6}
+.h-loc{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--chalk-3);margin-top:28px;opacity:0;animation:fu .7s .6s var(--ease) forwards}
+.scroll-cue{position:absolute;bottom:36px;left:var(--gut);z-index:2;display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--chalk-3);pointer-events:none;opacity:0;animation:fu .8s .8s var(--ease) forwards}
+.scroll-line{width:1px;height:40px;background:var(--chalk-3)}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── TICKER ────────────────────────────────── */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-1);overflow:hidden;padding:13px 0}
+.tk-inner{display:flex;white-space:nowrap;animation:tk 60s linear infinite}
+.ticker:hover .tk-inner{animation-play-state:paused}
+.tk-inner span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--chalk-3);padding:0 32px}
+.tk-inner span.dot{color:var(--amber);padding:0;font-size:12px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SHARED ────────────────────────────────── */
+section{position:relative;z-index:1}
+.label{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:20px}
+.label::before{content:'';width:18px;height:1px;background:var(--amber)}
+.h2{font-family:'Fraunces',serif;font-size:clamp(34px,4.8vw,62px);font-weight:300;line-height:1.05;letter-spacing:-.025em}
+.h2 em{font-style:italic;color:var(--amber)}
+.h2-coral em{color:var(--coral)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rv.v{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ─── NUMBERS ───────────────────────────────── */
+.numbers{background:var(--ink-1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px var(--gut);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ni{flex:1;min-width:120px}
+.nb{font-family:'Fraunces',serif;font-size:clamp(34px,3.8vw,50px);font-weight:300;line-height:1;color:var(--chalk)}
+.nb .a{color:var(--amber);font-style:italic}
+.nb .j{color:var(--jade);font-style:italic}
+.nb .c{color:var(--coral);font-style:italic}
+.ns{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--chalk-3);margin-top:8px;line-height:1.6}
+.nsep{width:1px;height:56px;background:var(--line);flex-shrink:0}
+
+/* ─── WORK ──────────────────────────────────── */
+.work{padding:120px var(--gut)}
+.work-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:80px;align-items:end}
+.work-sub{font-size:14.5px;color:var(--chalk-2);line-height:1.9;font-weight:300;align-self:end}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pcard{background:var(--ink-1);color:var(--chalk);display:flex;flex-direction:column;transition:background .25s;overflow:hidden}
+.pcard:hover{background:var(--ink-2)}
+.pcard.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+
+/* thumbs */
+.pthumb{min-height:300px;overflow:hidden;background:var(--ink);position:relative;flex-shrink:0}
+.pcard.wide .pthumb{min-height:360px}
+.pthumb-in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:32px}
+.t-blue{background:linear-gradient(150deg,#050D1A 0%,#071430 60%,#050D1A 100%)}
+.t-jade{background:linear-gradient(150deg,#050E0D 0%,#071A16 60%,#050E0D 100%)}
+.t-amber{background:linear-gradient(150deg,#100A03 0%,#1C1005 60%,#100A03 100%)}
+
+/* mock UI */
+.mw{width:100%;max-width:340px}
+.mwin{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.065);border-radius:10px;overflow:hidden}
+.mbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:rgba(255,255,255,.025);border-bottom:1px solid rgba(255,255,255,.055)}
+.md{width:7px;height:7px;border-radius:50%}
+.mt{flex:1;height:5px;border-radius:100px;margin-left:6px}
+.mbody{padding:14px;display:flex;flex-direction:column;gap:9px}
+.mrow{display:flex;gap:7px}
+.mc{flex:1;padding:9px 11px;border-radius:6px;border:1px solid transparent;display:flex;flex-direction:column;gap:5px}
+.mb2{height:4px;border-radius:100px}
+.mv{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+.mchart{display:flex;align-items:flex-end;gap:3px;height:32px}
+.mcol{flex:1;border-radius:2px 2px 0 0}
+.mpills{display:flex;gap:7px;margin-top:3px}
+.mpill{height:20px;border-radius:100px;flex:1}
+
+/* blue */
+.t-blue .md:nth-child(1){background:rgba(107,143,191,.7)}.t-blue .md:nth-child(2){background:rgba(107,143,191,.35)}.t-blue .md:nth-child(3){background:rgba(107,143,191,.15)}
+.t-blue .mt{background:rgba(107,143,191,.2)}.t-blue .mc{background:rgba(107,143,191,.05);border-color:rgba(107,143,191,.1)}.t-blue .mb2{background:rgba(107,143,191,.25)}.t-blue .mv{color:rgba(107,143,191,.8)}
+.t-blue .mcol:nth-child(1){background:rgba(107,143,191,.2);height:50%}.t-blue .mcol:nth-child(2){background:rgba(107,143,191,.45);height:85%}.t-blue .mcol:nth-child(3){background:rgba(107,143,191,.65);height:100%}.t-blue .mcol:nth-child(4){background:rgba(107,143,191,.4);height:68%}.t-blue .mcol:nth-child(5){background:rgba(107,143,191,.22);height:42%}
+.t-blue .mpill{background:rgba(107,143,191,.07);border:1px solid rgba(107,143,191,.14)}
+/* jade */
+.t-jade .md:nth-child(1){background:rgba(59,191,164,.7)}.t-jade .md:nth-child(2){background:rgba(59,191,164,.35)}.t-jade .md:nth-child(3){background:rgba(59,191,164,.15)}
+.t-jade .mt{background:rgba(59,191,164,.2)}.t-jade .mc{background:rgba(59,191,164,.04);border-color:rgba(59,191,164,.09)}.t-jade .mb2{background:rgba(59,191,164,.25)}.t-jade .mv{color:rgba(59,191,164,.8)}
+.t-jade .mcol:nth-child(1){background:rgba(59,191,164,.2);height:60%}.t-jade .mcol:nth-child(2){background:rgba(59,191,164,.5);height:95%}.t-jade .mcol:nth-child(3){background:rgba(59,191,164,.35);height:75%}.t-jade .mcol:nth-child(4){background:rgba(59,191,164,.55);height:100%}.t-jade .mcol:nth-child(5){background:rgba(59,191,164,.25);height:50%}
+.t-jade .mpill{background:rgba(59,191,164,.06);border:1px solid rgba(59,191,164,.14)}
+/* amber */
+.t-amber .md:nth-child(1){background:rgba(212,168,71,.75)}.t-amber .md:nth-child(2){background:rgba(212,168,71,.4)}.t-amber .md:nth-child(3){background:rgba(212,168,71,.2)}
+.t-amber .mt{background:rgba(212,168,71,.2)}.t-amber .mc{background:rgba(212,168,71,.05);border-color:rgba(212,168,71,.12)}.t-amber .mb2{background:rgba(212,168,71,.22)}.t-amber .mv{color:rgba(212,168,71,.85)}
+.t-amber .mcol:nth-child(1){background:rgba(212,168,71,.25);height:68%}.t-amber .mcol:nth-child(2){background:rgba(212,168,71,.5);height:100%}.t-amber .mcol:nth-child(3){background:rgba(212,168,71,.35);height:76%}.t-amber .mcol:nth-child(4){background:rgba(212,168,71,.2);height:50%}.t-amber .mcol:nth-child(5){background:rgba(212,168,71,.42);height:84%}
+.t-amber .mpill{background:rgba(212,168,71,.06);border:1px solid rgba(212,168,71,.16)}
+
+/* card content */
+.pcon{padding:32px 36px;flex:1;display:flex;flex-direction:column}
+.pmeta{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.tag{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 11px;border-radius:2px;border:1px solid}
+.ta{color:var(--amber);background:var(--ad);border-color:rgba(212,168,71,.22)}
+.tj{color:var(--jade);background:rgba(59,191,164,.06);border-color:rgba(59,191,164,.18)}
+.tc{color:var(--coral);background:rgba(224,98,74,.06);border-color:rgba(224,98,74,.18)}
+.ts{color:var(--slate);background:rgba(107,143,191,.06);border-color:rgba(107,143,191,.18)}
+.pyear{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--chalk-3)}
+.ptitle{font-family:'Fraunces',serif;font-size:clamp(20px,2.1vw,27px);font-weight:300;line-height:1.2;margin-bottom:12px;letter-spacing:-.01em}
+.pdesc{font-size:13.5px;line-height:1.85;color:var(--chalk-2);font-weight:300;flex:1;margin-bottom:24px}
+.pnums{display:flex;gap:28px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.pnb{font-family:'Fraunces',serif;font-size:26px;font-weight:300;line-height:1}
+.pnb .a{color:var(--amber);font-style:italic}
+.pnb .j{color:var(--jade);font-style:italic}
+.pnb .c{color:var(--coral);font-style:italic}
+.pnl{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--chalk-3);margin-top:4px}
+.plinks{display:flex;align-items:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.lbtn{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:7px 15px;border:1px solid var(--line);border-radius:2px;color:var(--chalk-2);transition:all .2s;min-height:34px}
+.lbtn:hover{color:var(--amber);border-color:rgba(212,168,71,.35);background:var(--ad)}
+.lbtn-p{color:var(--amber);border-color:rgba(212,168,71,.32);background:var(--ad)}
+.lbtn-p:hover{background:var(--am)}
+.lbtn-s{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;padding:7px 15px;border:1px solid rgba(255,255,255,.05);border-radius:2px;color:var(--chalk-3);font-style:italic;min-height:34px}
+
+/* ─── SPRINT ────────────────────────────────── */
+.sprint{background:var(--ink-1);border-top:1px solid var(--line);padding:120px var(--gut)}
+.sprint-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:72px;align-items:end}
+.sprint-meta{display:flex;flex-direction:column;gap:20px;align-self:end}
+.sprint-desc{font-size:14px;color:var(--chalk-2);line-height:1.9;font-weight:300}
+.prog{display:flex;align-items:center;gap:14px}
+.prog-track{flex:1;height:1.5px;background:var(--line);border-radius:100px;overflow:hidden}
+.prog-fill{height:100%;width:40%;background:linear-gradient(90deg,var(--amber),var(--coral));border-radius:100px}
+.prog-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--chalk-3);white-space:nowrap}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.scard{background:var(--ink);padding:28px 28px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:background .25s var(--ease);min-height:210px;color:var(--chalk);text-decoration:none}
+.scard.live:hover{background:var(--ink-2)}
+.scard.wip{opacity:.38;pointer-events:none}
+.scard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--sc,var(--amber));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.scard.live:hover::after{transform:scaleX(1)}
+.sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sc-day{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:var(--amber)}
+.sc-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-live{background:var(--jade);animation:pls 2.2s ease infinite}
+.dot-wip{background:var(--amber);opacity:.4}
+.sc-ind{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--chalk-3);margin-bottom:8px}
+.sc-title{font-size:16.5px;font-weight:500;color:var(--chalk);line-height:1.3;margin-bottom:10px}
+.sc-body{font-size:12.5px;color:var(--chalk-2);line-height:1.75;flex:1;font-weight:300}
+.sc-links{display:flex;gap:7px;margin-top:18px;flex-wrap:wrap}
+.scl{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-2);padding:6px 13px;border:1px solid var(--line);border-radius:2px;text-decoration:none;transition:all .2s;min-height:30px;display:inline-flex;align-items:center;gap:4px}
+.scl:hover{color:var(--amber);border-color:rgba(212,168,71,.32);background:var(--ad)}
+.scl-p{color:var(--amber);border-color:rgba(212,168,71,.28);background:var(--ad)}
+.scl-p:hover{background:var(--am)}
+
+/* ─── ABOUT ─────────────────────────────────── */
+.about{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.about-l{padding:120px var(--gut);border-right:1px solid var(--line)}
+.about-r{padding:120px var(--gut);background:var(--ink-1)}
+.body-copy{font-size:14.5px;line-height:1.95;color:var(--chalk-2);font-weight:300;margin-top:28px}
+.body-copy p{margin-bottom:20px}
+.body-copy p:last-child{margin-bottom:0}
+.body-copy strong{color:var(--chalk);font-weight:500}
+.prncpl{display:flex;flex-direction:column}
+.pc{padding:24px 0;border-bottom:1px solid var(--line)}
+.pc:first-child{border-top:1px solid var(--line)}
+.pc-num{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:var(--amber);margin-bottom:8px}
+.pc-title{font-size:16px;font-weight:500;color:var(--chalk);margin-bottom:8px;line-height:1.35}
+.pc-body{font-size:13px;color:var(--chalk-2);line-height:1.8;font-weight:300}
+
+/* ─── PROCESS ───────────────────────────────── */
+.process{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.proc-l{padding:120px var(--gut);border-right:1px solid var(--line)}
+.proc-r{padding:120px var(--gut);background:var(--ink-1)}
+.steps{display:flex;flex-direction:column;margin-top:56px}
+.step{display:grid;grid-template-columns:36px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.step:first-child{border-top:1px solid var(--line)}
+.sn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);padding-top:3px}
+.st{font-size:15.5px;font-weight:500;color:var(--chalk);margin-bottom:6px}
+.sb{font-size:13px;color:var(--chalk-2);line-height:1.8;font-weight:300}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.cg-lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.ci{margin-bottom:12px}
+.cn{font-size:12.5px;color:var(--chalk);margin-bottom:6px}
+.ct{height:1.5px;background:rgba(255,255,255,.07);border-radius:1px;overflow:hidden}
+.cf{height:100%;border-radius:1px;background:linear-gradient(90deg,var(--amber),#E0B85C);transition:width 1.5s var(--ease)}
+.tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:36px}
+.tp{font-size:10.5px;font-weight:400;letter-spacing:.04em;padding:5px 13px;border:1px solid var(--line);border-radius:100px;color:var(--chalk-2);background:var(--ink);transition:all .2s}
+.tp:hover{border-color:rgba(212,168,71,.35);color:var(--chalk);background:var(--ad)}
+
+/* ─── CONTACT ───────────────────────────────── */
+.contact{background:var(--ink);border-top:1px solid var(--line);padding:130px var(--gut);position:relative;overflow:hidden}
+.cg1{position:absolute;top:-15%;right:-5%;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,71,.065) 0%,transparent 65%);pointer-events:none}
+.cg2{position:absolute;bottom:-20%;left:-2%;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(59,191,164,.048) 0%,transparent 65%);pointer-events:none}
+.cin{position:relative;z-index:1;max-width:700px}
+.c-ey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:28px}
+.c-h{font-family:'Fraunces',serif;font-size:clamp(52px,8vw,100px);font-weight:300;line-height:.92;letter-spacing:-.035em;margin-bottom:36px}
+.c-h em{font-style:italic;color:var(--amber)}
+.c-sub{font-size:15px;color:var(--chalk-2);max-width:460px;line-height:1.9;font-weight:300;margin-bottom:52px}
+.c-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.c-main{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:var(--ink);padding:14px 30px;border-radius:2px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;min-height:48px;transition:background .2s,transform .2s,box-shadow .2s}
+.c-main:hover{background:#E0B85C;transform:translateY(-2px);box-shadow:0 12px 32px rgba(212,168,71,.2)}
+.c-txt{font-size:13px;color:var(--chalk-2);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 0;transition:color .2s}
+.c-txt:hover{color:var(--chalk)}
+
+/* ─── FOOTER ────────────────────────────────── */
+footer{background:var(--ink-1);border-top:1px solid var(--line);padding:28px var(--gut);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.fc{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--chalk-3)}
+.fl{display:flex;gap:24px}
+.fl a{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--chalk-3);transition:color .2s}
+.fl a:hover{color:var(--amber)}
+
+/* ─── RESPONSIVE ────────────────────────────── */
+@media(max-width:1100px){:root{--gut:48px}}
+@media(max-width:900px){
+  :root{--gut:28px}
+  .nav-links,.nav-cta{display:none}
+  .nav-btn{display:flex}
+  .drawer{display:flex}
+  .hero{grid-template-columns:1fr}
+  .hero-r{border-left:none;border-top:1px solid var(--line);min-height:340px;padding:48px var(--gut)}
+  .hero-l{padding:64px var(--gut) 56px}
+  .numbers{flex-wrap:wrap}
+  .nsep{display:none}
+  .ni{min-width:45%}
+  .work-head{grid-template-columns:1fr;gap:20px}
+  .pgrid{grid-template-columns:1fr}
+  .pcard.wide{grid-column:auto;display:flex;flex-direction:column}
+  .pcard.wide .pthumb{min-height:260px}
+  .sprint-head{grid-template-columns:1fr;gap:28px}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  .about-l{border-right:none;border-bottom:1px solid var(--line)}
+  .about-l,.about-r{padding:80px var(--gut)}
+  .process{grid-template-columns:1fr}
+  .proc-l{border-right:none;border-bottom:1px solid var(--line)}
+  .proc-l,.proc-r{padding:80px var(--gut)}
+  .comp-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  :root{--gut:20px}
+  .h-name{font-size:clamp(46px,14vw,76px)}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .sgrid{grid-template-columns:1fr}
+  .c-h{font-size:clamp(46px,14vw,72px)}
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to main content</a>
+<div id="cur" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="Wisdom Godwin — home">Wisdom<em>.</em></a>
+  <ul class="nav-links" role="list">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#sprint">Sprint</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:wisdomgodwin0282@gmail.com" class="nav-cta">Get In Touch</a>
+  <button class="nav-btn" id="burger" aria-label="Open navigation" aria-expanded="false" aria-controls="drawer">
+    <svg class="ic-menu" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    <svg class="ic-close" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+  </button>
+</nav>
+<div class="drawer" id="drawer" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="#work">Work</a>
+  <a href="#sprint">Sprint</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="mailto:wisdomgodwin0282@gmail.com" class="d-cta">Get In Touch</a>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <div class="h-noise" aria-hidden="true"></div>
+  <div class="h-grid" aria-hidden="true"></div>
+  <div class="hero-l">
+    <div class="avail">
+      <div class="pulse" aria-label="Available for work"></div>
+      Senior Product Designer · Open to Work
+    </div>
+    <h1 class="h-name">Wisdom<br><em>Godwin.</em></h1>
+    <p class="h-kicker"><strong>Fintech · Payment Infrastructure · GRC · AI SaaS</strong><br>Lagos, Nigeria · EMEA</p>
+    <p class="h-desc">Seven years building financial products in places where a wrong design decision has a real cost. My background is Computer Science. Most of my work has lived at the intersection of compliance and user experience — which is a harder problem than either one alone.</p>
+    <div class="h-acts">
+      <a href="#work" class="btn-p">View Work <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="https://www.linkedin.com/in/wisdomgodwin1/" target="_blank" rel="noopener noreferrer" class="btn-g">LinkedIn <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="https://iffiok.framer.website/" target="_blank" rel="noopener noreferrer" class="btn-g">Framer <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="hero-r" aria-label="Impact numbers">
+    <p class="hr-lbl">// by the numbers</p>
+    <div class="stats-grid">
+      <div class="sc"><div class="sn"><span class="a">₦2B+</span></div><div class="sl">Merchant savings<br>via KSave</div></div>
+      <div class="sc"><div class="sn">15<span class="a">%</span></div><div class="sl">Transaction efficiency<br>KongaPay</div></div>
+      <div class="sc"><div class="sn">7<span class="a">+</span></div><div class="sl">Years in<br>product design</div></div>
+      <div class="sc"><div class="sn"><span class="j">60%</span></div><div class="sl">Brand awareness<br>growth · DSL</div></div>
+    </div>
+    <div class="h-loc">
+      <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Lagos, Nigeria · Open to remote and relocation
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true" role="presentation">
+  <div class="tk-inner">
+    <span>Payment Infrastructure</span><span class="dot">·</span><span>GRC · Governance Risk Compliance</span><span class="dot">·</span><span>ISO 27001 · ISMS</span><span class="dot">·</span><span>KYC / AML</span><span class="dot">·</span><span>BSc Computer Science</span><span class="dot">·</span><span>Design Systems</span><span class="dot">·</span><span>Fintech · AI SaaS</span><span class="dot">·</span><span>User Research</span><span class="dot">·</span><span>Lagos · EMEA</span><span class="dot">·</span><span>Open to Remote</span><span class="dot">·</span>
+    <span>Payment Infrastructure</span><span class="dot">·</span><span>GRC · Governance Risk Compliance</span><span class="dot">·</span><span>ISO 27001 · ISMS</span><span class="dot">·</span><span>KYC / AML</span><span class="dot">·</span><span>BSc Computer Science</span><span class="dot">·</span><span>Design Systems</span><span class="dot">·</span><span>Fintech · AI SaaS</span><span class="dot">·</span><span>User Research</span><span class="dot">·</span><span>Lagos · EMEA</span><span class="dot">·</span><span>Open to Remote</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<div class="numbers rv" role="region" aria-label="Key metrics">
+  <div class="ni"><div class="nb"><span class="a">₦2B+</span></div><div class="ns">Merchant savings<br>KSave · KongaPay</div></div>
+  <div class="nsep" aria-hidden="true"></div>
+  <div class="ni"><div class="nb">15<span class="a">%</span></div><div class="ns">Transaction efficiency<br>increase</div></div>
+  <div class="nsep" aria-hidden="true"></div>
+  <div class="ni"><div class="nb">7<span class="a">+</span></div><div class="ns">Years in<br>product design</div></div>
+  <div class="nsep" aria-hidden="true"></div>
+  <div class="ni"><div class="nb"><span class="j">60%</span></div><div class="ns">Brand awareness<br>growth · DSL</div></div>
+  <div class="nsep" aria-hidden="true"></div>
+  <div class="ni"><div class="nb">40<span class="a">%</span></div><div class="ns">Faster delivery<br>with AI workflows</div></div>
+</div>
+
+<!-- WORK -->
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="work-head">
+    <div class="rv">
+      <p class="label">Selected Work</p>
+      <h2 class="h2" id="work-h">Some of what<br>I've <em>shipped.</em></h2>
+    </div>
+    <p class="work-sub rv d1">A few projects I can talk about publicly. Each one involved real stakes — money, compliance, trust. There's more I can't share.</p>
+  </div>
+  <div class="pgrid">
+
+    <!-- KongaPay -->
+    <article class="pcard wide rv" aria-label="KongaPay — Payment Stack Redesign & KSave">
+      <div class="pthumb t-blue" role="img" aria-label="KongaPay dashboard">
+        <div class="pthumb-in">
+          <div class="mw"><div class="mwin">
+            <div class="mbar"><div class="md"></div><div class="md"></div><div class="md"></div><div class="mt"></div></div>
+            <div class="mbody">
+              <div class="mrow"><div class="mc"><div class="mb2"></div><div class="mv">₦2B+</div></div><div class="mc"><div class="mb2"></div><div class="mv">+15%</div></div><div class="mc"><div class="mb2"></div><div class="mv">KYC</div></div></div>
+              <div class="mchart"><div class="mcol"></div><div class="mcol"></div><div class="mcol"></div><div class="mcol"></div><div class="mcol"></div></div>
+              <div class="mpills"><div class="mpill"></div><div class="mpill"></div></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+      <div class="pcon">
+        <div class="pmeta"><span class="tag ta">Fintech · Payments</span><span class="tag ts">KYC / AML</span><span class="pyear">2024 — 2025</span></div>
+        <h3 class="ptitle">KongaPay — Payment Stack & KSave</h3>
+        <p class="pdesc">I was the only designer on KSave — a savings product inside KongaPay's wallet that ended up with ₦2B in collective merchant savings at 24% annual yield. I owned it from discovery to launch, stayed through two iterations. Alongside that, I redesigned the core stack: Payment Links, POS, the customer home, multicurrency. The 15% efficiency gain came from removing steps that had no reason to be there.</p>
+        <div class="pnums">
+          <div><div class="pnb"><span class="a">₦2B+</span></div><div class="pnl">Merchant savings</div></div>
+          <div><div class="pnb">15<span class="a">%</span></div><div class="pnl">Transaction efficiency</div></div>
+          <div><div class="pnb">10<span class="a">%</span></div><div class="pnl">KYC rate lift</div></div>
+        </div>
+        <div class="plinks">
+          <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="lbtn lbtn-p">
+            <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Behance
+          </a>
+          <span class="lbtn-s"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Case Study — Coming Soon</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Moniepass -->
+    <article class="pcard rv d1" aria-label="Moniepass — Secure Escrow App">
+      <div class="pthumb t-jade" role="img" aria-label="Moniepass escrow UI" style="min-height:260px">
+        <div class="pthumb-in">
+          <div class="mw"><div class="mwin">
+            <div class="mbar"><div class="md"></div><div class="md"></div><div class="md"></div><div class="mt"></div></div>
+            <div class="mbody">
+              <div class="mrow"><div class="mc"><div class="mb2"></div><div class="mv">Escrow</div></div><div class="mc"><div class="mb2"></div><div class="mv">Held</div></div></div>
+              <div class="mchart"><div class="mcol"></div><div class="mcol"></div><div class="mcol"></div><div class="mcol"></div><div class="mcol"></div></div>
+              <div class="mpills"><div class="mpill"></div></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+      <div class="pcon">
+        <div class="pmeta"><span class="tag tj">Escrow · Fintech</span><span class="pyear">2023</span></div>
+        <h3 class="ptitle">Moniepass — Escrow Platform</h3>
+        <p class="pdesc">Escrow for everyday Nigerians transacting online. I designed the full product — account setup, the buyer-to-seller flow, dispute handling, and CBN-compliant verification. The job was making all of that feel less like a compliance process and more like something you'd actually use.</p>
+        <div class="pnums">
+          <div><div class="pnb"><span class="j">CBN</span></div><div class="pnl">Compliant</div></div>
+          <div><div class="pnb"><span class="j">2-sided</span></div><div class="pnl">Buyer & seller</div></div>
+        </div>
+        <div class="plinks">
+          <span class="lbtn-s"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Case Study — Coming Soon</span>
+          <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="lbtn">Behance ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- DSL -->
+    <article class="pcard rv d2" aria-label="Doorstep Logistics — Platform & Rebrand">
+      <div class="pthumb t-amber" role="img" aria-label="DSL platform UI" style="min-height:260px">
+        <div class="pthumb-in">
+          <div class="mw"><div class="mwin">
+            <div class="mbar"><div class="md"></div><div class="md"></div><div class="md"></div><div class="mt"></div></div>
+            <div class="mbody">
+              <div class="mrow"><div class="mc"><div class="mb2"></div><div class="mv">+60%</div></div><div class="mc"><div class="mb2"></div><div class="mv">NPS↑</div></div></div>
+              <div class="mchart"><div class="mcol"></div><div class="mcol"></div><div class="mcol"></div><div class="mcol"></div><div class="mcol"></div></div>
+              <div class="mpills"><div class="mpill"></div><div class="mpill"></div></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+      <div class="pcon">
+        <div class="pmeta"><span class="tag tc">Logistics · Platform</span><span class="pyear">2023 — 2024</span></div>
+        <h3 class="ptitle">Doorstep Logistics — Platform & Rebrand</h3>
+        <p class="pdesc">DSL brought me in to handle both the product and the brand. I mapped the full service — dispatch, tracking, customer communication — then rebuilt the platform and visual identity together. Brand awareness grew 60%. Customer calls about lost packages dropped. That second number mattered more to the business.</p>
+        <div class="pnums">
+          <div><div class="pnb">60<span class="c">%</span></div><div class="pnl">Brand awareness</div></div>
+          <div><div class="pnb">20<span class="c">%</span></div><div class="pnl">Customer sentiment</div></div>
+        </div>
+        <div class="plinks">
+          <span class="lbtn-s"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Case Study — Coming Soon</span>
+          <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="lbtn">Behance ↗</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- SPRINT -->
+<section class="sprint" id="sprint" aria-labelledby="sprint-h">
+  <div class="sprint-head">
+    <div class="rv">
+      <p class="label">10-Day Sprint</p>
+      <h2 class="h2 h2-coral" id="sprint-h">10 industries.<br>10 days.<br><em>Still going.</em></h2>
+    </div>
+    <div class="sprint-meta rv d1">
+      <p class="sprint-desc">A personal challenge — one new industry per day, each shipped as a live product with a case study. I wanted to see how transferable the thinking is. Four are fully done. Six are in progress.</p>
+      <div class="prog" aria-label="Sprint progress: 4 of 10 live">
+        <div class="prog-track"><div class="prog-fill"></div></div>
+        <span class="prog-lbl">4 / 10 Live</span>
+      </div>
+    </div>
+  </div>
+  <div class="sgrid">
+    <a href="https://core-banking-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="scard live rv" style="--sc:#6B8FBF" aria-label="Day 01: Core Banking">
+      <div class="sc-top"><span class="sc-day">Day 01</span><div class="sc-dot dot-live" aria-label="Live"></div></div>
+      <div class="sc-ind">Core Banking</div>
+      <h3 class="sc-title">Modular Ledger System</h3>
+      <p class="sc-body">High-concurrency dashboard for real-time liquidity monitoring and inter-bank settlement tracking.</p>
+      <div class="sc-links" onclick="event.preventDefault()">
+        <a href="https://core-banking-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="scl scl-p">Case Study ↗</a>
+        <a href="https://core-banking-dashboard.vercel.app/" target="_blank" rel="noopener noreferrer" class="scl">Live ↗</a>
+      </div>
+    </a>
+    <a href="https://rbac-app-lac.vercel.app/" target="_blank" rel="noopener noreferrer" class="scard live rv d1" style="--sc:#D4A847" aria-label="Day 02: Enterprise SaaS">
+      <div class="sc-top"><span class="sc-day">Day 02</span><div class="sc-dot dot-live" aria-label="Live"></div></div>
+      <div class="sc-ind">Enterprise SaaS</div>
+      <h3 class="sc-title">RBAC & Governance Engine</h3>
+      <p class="sc-body">Complex permissions matrix and audit log interface for multi-tenant organisations managing 1,000+ seats.</p>
+      <div class="sc-links" onclick="event.preventDefault()">
+        <a href="https://rbac-case-study.vercel.app/" target="_blank" rel="noopener noreferrer" class="scl scl-p">Case Study ↗</a>
+        <a href="https://rbac-app-lac.vercel.app/" target="_blank" rel="noopener noreferrer" class="scl">Live ↗</a>
+      </div>
+    </a>
+    <a href="https://ai-credit-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="scard live rv d2" style="--sc:#3BBFA4" aria-label="Day 03: Fintech Lending">
+      <div class="sc-top"><span class="sc-day">Day 03</span><div class="sc-dot dot-live" aria-label="Live"></div></div>
+      <div class="sc-ind">Fintech · Lending</div>
+      <h3 class="sc-title">AI-Driven Credit Scoring</h3>
+      <p class="sc-body">Explainable AI interface showing users exactly why they were approved or declined, using alternative data signals.</p>
+      <div class="sc-links" onclick="event.preventDefault()">
+        <a href="https://docs.google.com/document/d/1S8kwyUe99JcinEqzw47ZdgXyBqNBMpo_/edit?usp=sharing&ouid=106588589123095936707&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="scl scl-p">Case Study ↗</a>
+        <a href="https://ai-credit-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="scl">Live ↗</a>
+      </div>
+    </a>
+    <a href="https://liquidity-trackr.vercel.app/" target="_blank" rel="noopener noreferrer" class="scard live rv d3" style="--sc:#E0624A" aria-label="Day 04: Marketplace">
+      <div class="sc-top"><span class="sc-day">Day 04</span><div class="sc-dot dot-live" aria-label="Live"></div></div>
+      <div class="sc-ind">Marketplace</div>
+      <h3 class="sc-title">Global Liquidity & Payouts</h3>
+      <p class="sc-body">Cross-border seller dashboard with multi-currency wallets, tax compliance, and automated logistics tracking.</p>
+      <div class="sc-links" onclick="event.preventDefault()">
+        <a href="https://liquidity-tracker-case-study.vercel.app/" target="_blank" rel="noopener noreferrer" class="scl scl-p">Case Study ↗</a>
+        <a href="https://liquidity-trackr.vercel.app/" target="_blank" rel="noopener noreferrer" class="scl">Live ↗</a>
+      </div>
+    </a>
+    <div class="scard wip rv" aria-label="Day 05: Health Tech — In progress"><div class="sc-top"><span class="sc-day">Day 05</span><div class="sc-dot dot-wip"></div></div><div class="sc-ind">Health Tech</div><h3 class="sc-title">Interoperable Patient Portal</h3><p class="sc-body">FHIR-compliant UI integrating wearable telemetry with clinical EHR records.</p></div>
+    <div class="scard wip rv d1" aria-label="Day 06: AI Automation — In progress"><div class="sc-top"><span class="sc-day">Day 06</span><div class="sc-dot dot-wip"></div></div><div class="sc-ind">AI Automation</div><h3 class="sc-title">No-Code Workflow Builder</h3><p class="sc-body">Drag-and-drop canvas for agentic workflows — chaining LLMs to automate back-office operations.</p></div>
+    <div class="scard wip rv d2" aria-label="Day 07: Property — In progress"><div class="sc-top"><span class="sc-day">Day 07</span><div class="sc-dot dot-wip"></div></div><div class="sc-ind">Property Mgmt</div><h3 class="sc-title">Tokenised Real Estate Hub</h3><p class="sc-body">Investment portal for fractional ownership with smart contract execution and automated yield distributions.</p></div>
+    <div class="scard wip rv" aria-label="Day 08: Developer Experience — In progress"><div class="sc-top"><span class="sc-day">Day 08</span><div class="sc-dot dot-wip"></div></div><div class="sc-ind">Core Platforms</div><h3 class="sc-title">Developer Experience Portal</h3><p class="sc-body">Documentation and API management suite simplifying complex microservices for third-party integrators.</p></div>
+    <div class="scard wip rv d1" aria-label="Day 09: Edge Computing — In progress"><div class="sc-top"><span class="sc-day">Day 09</span><div class="sc-dot dot-wip"></div></div><div class="sc-ind">Emerging Tech</div><h3 class="sc-title">Edge Computing Monitor</h3><p class="sc-body">Spatial UI for managing distributed edge nodes across IoT and Industrial 4.0 environments at scale.</p></div>
+    <div class="scard wip rv d2" aria-label="Day 10: Supply Chain — In progress"><div class="sc-top"><span class="sc-day">Day 10</span><div class="sc-dot dot-wip"></div></div><div class="sc-ind">Workflow Auto</div><h3 class="sc-title">Self-Healing Supply Chain</h3><p class="sc-body">Predictive UI identifying bottlenecks and offering one-click re-routing via automated logic.</p></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="about-l">
+    <div class="rv">
+      <p class="label">About</p>
+      <h2 class="h2" id="about-h">Seven years.<br>Mostly <em>fintech.</em></h2>
+      <div class="body-copy">
+        <p>I studied Computer Science. Not because I wanted to write code full-time, but because I wanted to understand systems before I tried to make them easier to use. That thinking has shaped everything I've done since.</p>
+        <p>Seven years in, I've worked across payment infrastructure, fintech platforms, logistics, and AI SaaS — at companies like KongaPay, Moniepass, Imprinno, and DSL. The work has always involved some version of the same tension: regulatory requirements that exist for good reasons, and users who just want to get something done.</p>
+        <p>I've been in GRC conversations and ISO 27001 reviews. I know how compliance controls map to interface decisions. That crossover between governance and experience is not common — and it changes what's possible in the room.</p>
+      </div>
+    </div>
+  </div>
+  <div class="about-r">
+    <div class="rv d1">
+      <p class="label">How I think</p>
+      <div class="prncpl">
+        <div class="pc">
+          <div class="pc-num">01</div>
+          <div class="pc-title">Compliance first, not last</div>
+          <div class="pc-body">GRC requirements and ISMS controls go into the brief, not the review. It's much cheaper to design around a constraint than to redesign after ignoring one.</div>
+        </div>
+        <div class="pc">
+          <div class="pc-num">02</div>
+          <div class="pc-title">Money flows need to be right</div>
+          <div class="pc-body">A confusing state in a payment flow isn't a UX issue — it's a support ticket, a chargeback, a lost user. I hold that weight throughout the work.</div>
+        </div>
+        <div class="pc">
+          <div class="pc-num">03</div>
+          <div class="pc-title">Ask before assuming</div>
+          <div class="pc-body">I test directions early and often — interviews, usability sessions, data. I'd rather be wrong quickly than confident slowly.</div>
+        </div>
+        <div class="pc">
+          <div class="pc-num">04</div>
+          <div class="pc-title">Ship less, better</div>
+          <div class="pc-body">A smaller scope done properly outlasts a large one done hastily. I've seen both.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS + COMPETENCIES -->
+<section class="process" aria-label="Process and competencies">
+  <div class="proc-l">
+    <div class="rv">
+      <p class="label">How I work</p>
+      <h2 class="h2">Before Figma,<br><em>understand.</em></h2>
+      <div class="steps">
+        <div class="step"><span class="sn">01</span><div><div class="st">Start with the constraints</div><div class="sb">Regulatory requirements, technical stack, business model. I want to know what can't change before I decide what should.</div></div></div>
+        <div class="step"><span class="sn">02</span><div><div class="st">Talk to users directly</div><div class="sb">Interviews, usability tests, analytics — depending on what I need to know. Research isn't a phase. It's ongoing.</div></div></div>
+        <div class="step"><span class="sn">03</span><div><div class="st">Build for the team, not the launch</div><div class="sb">Proper components, documented decisions, clean handoffs. What I build needs to survive without me in the room.</div></div></div>
+        <div class="step"><span class="sn">04</span><div><div class="st">Track what actually happens</div><div class="sb">I stay engaged post-launch. What users do matters more than what we thought they'd do. I update accordingly.</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="proc-r">
+    <div class="rv d2">
+      <p class="label">Core Competencies</p>
+      <div class="comp-grid" id="cg">
+        <div>
+          <div class="cg-lbl">Payments & GRC</div>
+          <div class="ci"><div class="cn">Payment Infrastructure</div><div class="ct"><div class="cf" data-w="95"></div></div></div>
+          <div class="ci"><div class="cn">GRC · Governance Risk Compliance</div><div class="ct"><div class="cf" data-w="88"></div></div></div>
+          <div class="ci"><div class="cn">ISO 27001 · ISMS</div><div class="ct"><div class="cf" data-w="84"></div></div></div>
+          <div class="ci"><div class="cn">KYC / AML · Compliance UX</div><div class="ct"><div class="cf" data-w="92"></div></div></div>
+        </div>
+        <div>
+          <div class="cg-lbl">Visual & Interface</div>
+          <div class="ci"><div class="cn">Figma · Figma Make · Framer</div><div class="ct"><div class="cf" data-w="97"></div></div></div>
+          <div class="ci"><div class="cn">Design Systems</div><div class="ct"><div class="cf" data-w="93"></div></div></div>
+          <div class="ci"><div class="cn">Adobe CC</div><div class="ct"><div class="cf" data-w="90"></div></div></div>
+          <div class="ci"><div class="cn">WCAG Accessibility</div><div class="ct"><div class="cf" data-w="87"></div></div></div>
+        </div>
+        <div>
+          <div class="cg-lbl">Research</div>
+          <div class="ci"><div class="cn">Usability Testing · Maze</div><div class="ct"><div class="cf" data-w="89"></div></div></div>
+          <div class="ci"><div class="cn">User Interviews</div><div class="ct"><div class="cf" data-w="88"></div></div></div>
+          <div class="ci"><div class="cn">Hotjar · Mixpanel · Analytics</div><div class="ct"><div class="cf" data-w="84"></div></div></div>
+          <div class="ci"><div class="cn">Optimal Workshop</div><div class="ct"><div class="cf" data-w="80"></div></div></div>
+        </div>
+        <div>
+          <div class="cg-lbl">Engineering & Strategy</div>
+          <div class="ci"><div class="cn">HTML · CSS · JavaScript</div><div class="ct"><div class="cf" data-w="80"></div></div></div>
+          <div class="ci"><div class="cn">AI-Augmented Workflows</div><div class="ct"><div class="cf" data-w="89"></div></div></div>
+          <div class="ci"><div class="cn">Stakeholder Alignment</div><div class="ct"><div class="cf" data-w="92"></div></div></div>
+          <div class="ci"><div class="cn">Design Leadership</div><div class="ct"><div class="cf" data-w="87"></div></div></div>
+        </div>
+      </div>
+      <div class="tools">
+        <span class="tp">Figma</span><span class="tp">Figma Make</span><span class="tp">Framer</span><span class="tp">Adobe XD</span><span class="tp">Adobe Illustrator</span><span class="tp">Adobe Photoshop</span><span class="tp">After Effects</span><span class="tp">Lovable</span><span class="tp">Cursor</span><span class="tp">HTML / CSS</span><span class="tp">JavaScript</span><span class="tp">ISO 27001</span><span class="tp">GRC</span><span class="tp">ISMS</span><span class="tp">Maze</span><span class="tp">Hotjar</span><span class="tp">Mixpanel</span><span class="tp">Google Analytics</span><span class="tp">Optimal Workshop</span><span class="tp">Miro</span><span class="tp">Jira</span><span class="tp">Confluence</span><span class="tp">Agile / Scrum</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="cg1" aria-hidden="true"></div>
+  <div class="cg2" aria-hidden="true"></div>
+  <div class="cin">
+    <p class="c-ey rv">Get in touch</p>
+    <h2 class="c-h rv" id="contact-h">Open to the<br>right <em>work.</em></h2>
+    <p class="c-sub rv">I'm available for senior product design, research, and design leadership roles — particularly in financial services, regulated tech, and complex enterprise products. Remote preferred. Open to relocation if it makes sense.</p>
+    <div class="c-links rv">
+      <a href="mailto:wisdomgodwin0282@gmail.com" class="c-main"><svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>Email me</a>
+      <a href="https://www.linkedin.com/in/wisdomgodwin1/" target="_blank" rel="noopener noreferrer" class="c-txt">LinkedIn ↗</a>
+      <a href="tel:+2347016976062" class="c-txt">+234 701 697 6062</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0" aria-hidden="true">Wisdom Godwin. Senior Product Designer. BSc Computer Science. 7 years experience. Payment Infrastructure. Fintech. GRC. Governance Risk Compliance. ISO 27001. ISMS. Information Security Management System. KYC. AML. CBN Compliance. Design Systems. User Research. Visual Design. AI SaaS. Logistics. Product Strategy. Design Leadership. Figma. Adobe Creative Cloud. HTML CSS JavaScript. Usability Testing. Agile. Scrum. WCAG. Lagos Nigeria. EMEA. Open to remote. Open to relocation.</div>
+
+<footer role="contentinfo">
+  <p class="fc">© 2026 Wisdom Godwin · Lagos, Nigeria</p>
+  <nav class="fl" aria-label="Footer navigation">
+    <a href="https://www.linkedin.com/in/wisdomgodwin1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://iffiok.framer.website/" target="_blank" rel="noopener noreferrer">Framer</a>
+    <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a>
+    <a href="mailto:wisdomgodwin0282@gmail.com">Email</a>
+  </nav>
+</footer>
+
+<script>
+// CURSOR
+(function(){
+  if(!window.matchMedia('(pointer:fine)').matches)return;
+  const c=document.getElementById('cur'),r=document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px'});
+  (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop)})();
+  document.querySelectorAll('a,button,[role="button"]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+  });
+})();
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>20),{passive:true});
+
+// ACTIVE NAV
+(function(){
+  const links=document.querySelectorAll('.nav-links a');
+  const ids=['work','sprint','about','contact'];
+  const sections=ids.map(id=>document.getElementById(id));
+  window.addEventListener('scroll',()=>{
+    const y=window.scrollY+100;
+    let cur='';
+    sections.forEach(s=>{if(s&&s.offsetTop<=y)cur=s.id});
+    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur));
+  },{passive:true});
+})();
+
+// MOBILE MENU
+(function(){
+  const btn=document.getElementById('burger'),d=document.getElementById('drawer'),nav=document.getElementById('nav');
+  function tog(f){const o=f!==undefined?f:!d.classList.contains('open');d.classList.toggle('open',o);nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);d.setAttribute('aria-hidden',!o);btn.setAttribute('aria-label',o?'Close navigation':'Open navigation')}
+  btn.addEventListener('click',()=>tog());
+  d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tog(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});
+  document.addEventListener('click',e=>{if(d.classList.contains('open')&&!nav.contains(e.target)&&!d.contains(e.target))tog(false)});
+})();
+
+// SCROLL REVEAL
+(function(){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px -28px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+})();
+
+// COMPETENCY BARS
+(function(){
+  const g=document.getElementById('cg');
+  if(!g)return;
+  const fills=g.querySelectorAll('.cf');
+  fills.forEach(f=>f.style.width='0%');
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){fills.forEach(f=>{f.style.width=(f.dataset.w||0)+'%'});obs.disconnect()}});
+  },{threshold:.1});
+  obs.observe(g);
+})();
+</script>
+</body>
+</html>
